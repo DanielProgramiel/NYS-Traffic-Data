@@ -1,7 +1,6 @@
 
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy.stats import chi2_contingency
 
 """
 # Question 3
@@ -52,7 +51,7 @@ df=pd.read_csv(rel_path, usecols=[4, 5], header=0)
 df['Age at Violation'] = pd.to_numeric(df['Age at Violation'].astype(str).str.replace(',',''), errors='coerce')
 #remove invalid ages
 df = df.dropna(subset=['Age at Violation'])
-filtered_df = df[(df['Age at Violation'] >= 16) & (df['Age at Violation'] <= 100)]
+filtered_df = df[(df['Age at Violation'] >= 18) & (df['Age at Violation'] <= 100)]
 
 print(f"first five rows:\n{filtered_df.iloc[:5]}\nTotal rows: {len(filtered_df)}")
 
@@ -92,11 +91,3 @@ weekend_violations = filtered_df[filtered_df['Violation Day of Week'].isin(weeke
 print(f"\nTotal Weekday Violations: {weekday_violations}")
 print(f"Total Weekend Violations: {weekend_violations}")
 
-#create table comparing age counts for weekday vs weekend
-age_weekday_weekend = pd.DataFrame({'Weekday': age_day_counts[['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY']].sum(axis=1), 'Weekend': age_day_counts[['SATURDAY', 'SUNDAY']].sum(axis=1)})
-#Chi square test to compare age
-chi_square, p_value, degrees_freedom, expected = chi2_contingency(age_weekday_weekend)
-print("\nChi-square test comparing weekday vs weekend age")
-print(f"Chi-square statistic: {chi_square}")
-print(f"Degrees of Freedom: {degrees_freedom}")
-print(f"p-value: {p_value}")

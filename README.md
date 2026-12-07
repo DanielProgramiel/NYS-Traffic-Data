@@ -73,10 +73,16 @@ Take the total violations under each day of the week and separate the per age vi
 # Results
   ## Question 1:
   The dataset was trimmed to only include violations of males between the ages of 18 and 100. A Gamma distribution was fitted over a histogram of the data and the two modes were compared. The mode of the data was 23, and the mode of the gamma distribution was roughly 25, meaning the age of violation shares a correlation with total violations for males over the age of 18.
+  ## Question 3:
+  The dataset was filtered to only include violations of adults (18->100).  The violations were organized by age and day of the week, creating a table that shows the # of violations for each age on each day. The mean age ranged from 35.89 to 37.37 years. Tuesday had the highest mean age at 37.37 and Sunday had the lowest at 35.89. The median age ranged from 33 to 35 years, Tuesday and Wednesday both having a median of 35 years and Saturday and Sunday having a median of 33 years.
+
 
 # Conclusions
   ## Question 1:
   Traffic violations for men above 18 peak at 23 years old.
+  ## Question 3:
+  The average and median ages of individuals receiving traffic violations was fairly consistent through the week. Tuesday had the highest average age, and Sunday had the lowest. The difference between highest and lowest mean ages was relatively small being about 1.48 years. These results suggest that the average age of people receiving traffic violations doesnt change greatly based on the day of the week, although the numbers do vary slightly.
+
 
 # References
 Data.gov — Traffic Tickets Issued: Four Year Window.
