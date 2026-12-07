@@ -37,7 +37,7 @@ def plot_from_df(df,num_bins):
     plt.plot(x, gamma.pdf(x, fit_shp,scale=fit_scale, loc=fit_loc), linewidth=2, color='r', label='Fitted Exponential Distribution')
     plt.title('Comparison of Gamma Model to True Distribution')
     plt.xlabel('Age at Violation')
-    plt.ylabel('Counts')
+    plt.ylabel('Density')
     plt.show()
     return modeage, fit_mode, percent_error
 
