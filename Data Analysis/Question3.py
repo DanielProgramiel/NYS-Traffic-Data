@@ -23,7 +23,7 @@ Plot:
 Multi-line chart of the ticket counts by age for weekdays
 """
 # Step 1, create dataframe with needed columns
-rel_path = "Data/export.csv"
+rel_path = "../Data/export.csv"
 
 def plot_from_df(df):
     ## Create a table with number of violations for each age on each day.

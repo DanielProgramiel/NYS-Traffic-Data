@@ -18,7 +18,7 @@ from scipy.stats import chi2_contingency
  """
 
 # Find the CSV from this script's location so it runs from any folder.
-path = "Data/NYS.csv"
+path = "../Data/export.csv"
 
 # Load only the columns we need.
 df = pd.read_csv(path, usecols=["Violation Description", "Gender", "Court"])
