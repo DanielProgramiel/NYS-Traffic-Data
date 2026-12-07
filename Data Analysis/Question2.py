@@ -20,27 +20,26 @@ from scipy.stats import chi2_contingency
 # Find the CSV from this script's location so it runs from any folder.
 path = "Data/NYS.csv"
 
-# Step 1: Load only the columns we need.
+# Load only the columns we need.
 df = pd.read_csv(path, usecols=["Violation Description", "Gender", "Court"])
 
-# Step 2: Keep only male and female drivers (drops 'C' and 'U').
+# Keep only male and female drivers 
 df = df[df["Gender"].isin(["M", "F"])]
 
-# Step 3: Keep only violation types with more than 500 tickets.
+# Keep only violation types with more than 500 tickets.
 counts = df["Violation Description"].value_counts()
 df = df[df["Violation Description"].isin(counts[counts > 500].index)]
 
-# Step 4: Sort each ticket into an area of New York using the Court column.
-# "TVB" courts are New York City, Nassau/Suffolk are Long Island, everything else is Rest of State.
+# Sort each ticket into an area of New York using the Court column.
 df["Area"] = "Rest of State"
 df.loc[df["Court"].str.contains("Nassau|Suffolk", na=False), "Area"] = "Long Island"
 df.loc[df["Court"].str.contains("TVB", na=False), "Area"] = "New York City"
 
-# The 10 most common violations, used for the charts.
+# The 10 most common violations 
 top10 = df["Violation Description"].value_counts().index[:10]
 
-# Step 5: Run the same analysis statewide and for each area.
-fig, axes = plt.subplots(1, 4, figsize=(18, 7), sharey=True)
+# Run the same analysis statewide and for each area.
+fig, axes = plt.subplots(1, 4, figsize=(16, 9), sharey=True)
 groups = ["All of NY", "New York City", "Long Island", "Rest of State"]
 
 for ax, name in zip(axes, groups):
@@ -69,9 +68,11 @@ for ax, name in zip(axes, groups):
     ax.set_xticklabels(["Female", "Male"], rotation=0)
 
 # Labels and one shared legend.
-axes[0].set_ylabel("Percent of Gender's Tickets (%)")
+axes[0].set_ylabel("Gender's Tickets (%)")
 handles, labels = axes[0].get_legend_handles_labels()
-fig.legend(handles, labels, title="Violation", loc="upper left", bbox_to_anchor=(1.0, 0.9), fontsize=8)
-fig.suptitle("Top 10 Violation Types by Gender Across New York")
-plt.tight_layout()
+# Put the legend underneath the charts in 3 columns so it fits in the window.
+fig.legend(handles, labels, title="Violation Type", loc="lower center", ncol=3, fontsize=9)
+fig.suptitle("Top 10 Violation Types by Gender In New York")
+# rect leaves the bottom 16% of the window empty for the legend.
+plt.tight_layout(rect=[0, 0.16, 1, 1])
 plt.show()
